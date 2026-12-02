@@ -37,6 +37,13 @@ def build(ep, theme_class, theme_name):
                         for p in str(ep.get("lede","")).split("\n") if p.strip())
     cover_fit = ep.get("cover_fit", "cover")
     cover_min_h = ep.get("cover_min_h", "32vh")
+    _coda = ep.get("coda")
+    coda_html = ""
+    if _coda:
+        _cparas = "".join(f"<p>{esc(b)}</p>" for b in str(_coda["text"]).split("\n\n") if b.strip())
+        coda_html = (f'\n    <div class="article-eyebrow">彩蛋 · Coda</div>\n'
+                     f'    <h2 class="article-title">{esc(_coda["title"])}</h2>\n'
+                     f'    {_cparas}\n')
     _feat = ep.get("feature")
     feature_html = ""
     if _feat:
@@ -283,6 +290,7 @@ body {{
     {resonance_html}
     <p class="spacer"></p>
     <p>{esc(insight)}</p>
+    {coda_html}
     {feature_html}
   </article>
 </section>
