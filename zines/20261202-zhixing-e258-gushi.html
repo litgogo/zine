@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zine · 这个东西
+我真的好想要</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700;900&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Sans+Mono&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+:root, body.t-a {
+  --bg:#f5f0e8; --bg-warm:#ede8dc; --bg-rule:#d6ceb8; --ink:#2a2018; --ink-2:#4a3828;
+  --ink-3:#8a7060; --accent:#8b2e1a; --accent-dim:rgba(139,46,26,.10); --rule:#c4b89a;
+  --mono-bg:#e8e2d4; --tracing-bg:rgba(248,245,235,.55); --tracing-fold:#d8d0bc;
+  --colophon-bg:#2a2018; --colophon-fg:rgba(245,240,232,.65); --colophon-acc:#d4916a;
+}
+body.t-b {
+  --bg:#0d1b2a; --bg-warm:#112233; --bg-rule:#1e3a5f; --ink:#d4e5f7; --ink-2:#a8c8e8;
+  --ink-3:#6898c0; --accent:#5bc0f8; --accent-dim:rgba(91,192,248,.12); --rule:#1e3a5f;
+  --mono-bg:#0a1520; --tracing-bg:rgba(13,40,70,.55); --tracing-fold:#1a3050;
+  --colophon-bg:#060e18; --colophon-fg:rgba(180,210,240,.65); --colophon-acc:#5bc0f8;
+}
+body.t-c {
+  --bg:#fafaf5; --bg-warm:#f2f2ec; --bg-rule:#e0e0d8; --ink:#1a1a1a; --ink-2:#3a3a3a;
+  --ink-3:#888888; --accent:#c0392b; --accent-dim:rgba(192,57,43,.08); --rule:#cccccc;
+  --mono-bg:#f0f0ea; --tracing-bg:rgba(250,250,245,.6); --tracing-fold:#ddddd5;
+  --colophon-bg:#1a1a1a; --colophon-fg:rgba(245,245,240,.65); --colophon-acc:#c0392b;
+}
+body.t-d {
+  --bg:#f2f4ee; --bg-warm:#e8ece0; --bg-rule:#d0d8c4; --ink:#1e2818; --ink-2:#3a4830;
+  --ink-3:#7a8a6a; --accent:#3a6e28; --accent-dim:rgba(58,110,40,.09); --rule:#c0caa8;
+  --mono-bg:#e4ecd8; --tracing-bg:rgba(240,244,234,.55); --tracing-fold:#c8d4b4;
+  --colophon-bg:#1e2818; --colophon-fg:rgba(232,236,224,.65); --colophon-acc:#7ab858;
+}
+body {
+  background:var(--bg); color:var(--ink); font-family:'Noto Serif SC', Georgia, serif;
+  line-height:1.85; -webkit-font-smoothing:antialiased;
+}
+.zine-masthead {
+  position:sticky; top:0; z-index:100; background:var(--ink); color:var(--bg);
+  display:flex; justify-content:space-between; align-items:center; padding:0 5vw; height:44px;
+  font-family:'Noto Sans Mono', monospace; font-size:11px; letter-spacing:.16em; text-transform:uppercase;
+}
+.masthead-name { flex:1; } .masthead-issue { color:var(--accent); }
+.deep-link { display:inline-block; margin:0 0 3vh 0; font-family:'Noto Sans Mono',monospace; font-size:11px; letter-spacing:.08em; padding:4px 11px; text-decoration:none; border-radius:2px; color:#245a7d; border:1px solid rgba(36,90,125,.45); background:rgba(36,90,125,.07); transition:background .18s, border-color .18s; }
+.deep-link:hover { background:rgba(36,90,125,.14); border-color:rgba(36,90,125,.7); }
+.t-b .deep-link { color:#8fc4ea; border-color:rgba(143,196,234,.5); background:rgba(143,196,234,.10); }
+.t-b .deep-link:hover { background:rgba(143,196,234,.18); border-color:rgba(143,196,234,.75); }
+@media (max-width:640px) { .deep-link { display:block; text-align:center; font-size:11.5px; padding:10px 12px; margin:0 auto 3vh auto; max-width:100%; word-break:break-word; } }
+.zine-cover {
+  max-width:960px; margin-inline:auto; padding:7vh 5vw 4vh; min-height:88vh;
+  display:grid; grid-template-rows:auto auto auto 1fr auto; border-bottom:2px solid var(--ink);
+}
+.cover-meta {
+  display:flex; align-items:center; gap:16px; font-family:'Noto Sans Mono',monospace;
+  font-size:11px; letter-spacing:.2em; text-transform:uppercase; color:var(--ink-3); margin-bottom:4vh;
+}
+.issue-rule { flex:1; height:1px; background:var(--rule); }
+.issue-theme { padding:3px 10px; border:1px solid var(--rule); color:var(--accent); }
+.cover-title {
+  font-family:'Noto Serif SC', serif; font-size:clamp(32px,5.2vw,64px); font-weight:900;
+  line-height:1.12; letter-spacing:-.02em; color:var(--ink); margin-bottom:3vh;
+}
+.cover-title em { font-style:italic; color:var(--accent); }
+.cover-sub {
+  font-family:'Noto Sans SC', sans-serif; font-size:clamp(13px,1.5vw,16px); font-weight:300;
+  color:var(--ink-2); line-height:1.72; max-width:52ch; padding-left:18px;
+  border-left:3px solid var(--accent); margin-bottom:4vh;
+}
+.cover-image-slot {
+  background:var(--bg-warm); border:1px solid var(--rule); display:flex; align-items:center;
+  justify-content:center; min-height:32vh; margin-bottom:3vh; overflow:hidden;
+}
+.cover-image-slot img { width:100%; height:100%; object-fit:cover; filter:saturate(.8) contrast(1.02); }
+.cover-footer {
+  display:flex; justify-content:space-between; align-items:flex-end; font-family:'Noto Sans Mono',monospace;
+  font-size:11px; letter-spacing:.14em; color:var(--ink-3); border-top:1px solid var(--rule);
+  padding-top:2vh; text-transform:uppercase;
+}
+.stamp { font-family:'Noto Serif SC',serif; font-size:28px; font-weight:900; letter-spacing:-.02em; color:var(--accent); opacity:.28; }
+.pull-quote-section { max-width:960px; margin-inline:auto; padding:6vh 5vw; border-bottom:1px solid var(--rule); }
+.tracing-card {
+  position:relative; padding:36px 44px 32px; background:var(--tracing-bg); backdrop-filter:blur(1px);
+  border:1px solid rgba(128,120,100,.28); box-shadow:2px 4px 12px rgba(0,0,0,.07), 4px 8px 28px rgba(0,0,0,.05), inset 0 0 0 1px rgba(255,255,255,.5);
+  background-image:linear-gradient(135deg, rgba(255,255,255,.65) 0%, rgba(240,235,218,.2) 100%);
+}
+.tracing-card::after {
+  content:''; position:absolute; top:0; right:0; width:0; height:0; border-style:solid;
+  border-width:0 24px 24px 0; border-color:transparent var(--tracing-fold) transparent transparent;
+  filter:drop-shadow(-2px 2px 3px rgba(0,0,0,.10));
+}
+.pq-small-text { font-family:'Noto Sans Mono',monospace; font-size:11px; line-height:1.8; color:var(--ink-2); max-width:52ch; margin:0 auto 24px; text-align:center; }
+.pq-script { font-family:'Dancing Script',cursive; font-size:clamp(28px,4vw,48px); font-weight:700; line-height:1.28; color:var(--ink); text-align:center; margin-bottom:20px; }
+.pq-cite { font-family:'Noto Sans Mono',monospace; font-size:10px; letter-spacing:.2em; color:var(--ink-3); text-align:center; text-transform:uppercase; display:block; }
+.pq-below { font-family:'Noto Sans Mono',monospace; font-size:11px; line-height:1.82; color:var(--ink-2); max-width:52ch; margin:20px auto 0; text-align:center; }
+.zine-body { max-width:960px; margin-inline:auto; padding:5vh 5vw; border-bottom:1px solid var(--rule); }
+.zine-body.two-col { display:grid; grid-template-columns:200px 1fr; gap:4.5vw; align-items:start; }
+.col-narrow { position:sticky; top:56px; }
+.sidebar-block { border-left:2px solid var(--rule); padding-left:14px; margin-bottom:2.8vh; }
+.sidebar-label { font-family:'Noto Sans Mono',monospace; font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-3); margin-bottom:6px; }
+.sidebar-block p { font-family:'Noto Sans SC',sans-serif; font-size:12.5px; font-weight:300; color:var(--ink-2); line-height:1.72; }
+.sidebar-tag { display:inline-block; font-family:'Noto Sans Mono',monospace; font-size:9.5px; padding:2px 7px; margin:2px 2px 2px 0; border:1px solid var(--rule); color:var(--ink-3); letter-spacing:.1em; }
+.article-eyebrow { display:flex; align-items:center; gap:12px; font-family:'Noto Sans Mono',monospace; font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--ink-3); margin-bottom:10px; }
+.article-eyebrow::after { content:''; flex:1; height:1px; background:var(--rule); }
+.article-title { font-family:'Noto Serif SC',serif; font-size:clamp(21px,2.6vw,30px); font-weight:700; line-height:1.2; letter-spacing:-.015em; color:var(--ink); margin-bottom:2vh; padding-top:1.2vh; border-top:2px solid var(--accent); }
+.article-lede { font-family:'Noto Serif SC',serif; font-size:clamp(14px,1.5vw,16.5px); font-style:italic; font-weight:300; color:var(--ink-2); line-height:1.72; margin-bottom:2vh; }
+.col-wide p { font-family:'Noto Serif SC',serif; font-size:clamp(13.5px,1.3vw,15px); color:var(--ink-2); line-height:1.92; }
+.col-wide p.spacer { height:1.6vh; }
+.col-wide blockquote { margin:20px 0; padding:14px 20px; background:var(--bg-warm); border-left:3px solid var(--rule); font-family:'Noto Sans SC',sans-serif; font-size:13.5px; font-weight:300; color:var(--ink-2); line-height:1.82; }
+.tracing-appendix {
+  position:relative; max-width:900px; margin:52px auto 0; padding:32px 40px 28px; background:var(--tracing-bg);
+  backdrop-filter:blur(2px); border:1px solid rgba(128,120,100,.3);
+  box-shadow:1px 3px 8px rgba(0,0,0,.06), 3px 6px 20px rgba(0,0,0,.07), inset 0 0 0 1px rgba(255,255,255,.5);
+  background-image:linear-gradient(135deg, rgba(255,255,255,.62) 0%, rgba(235,228,210,.22) 100%);
+  transform:rotate(-.45deg); transform-origin:top left;
+}
+.tracing-appendix::before {
+  content:'APPENDIX · 附页'; position:absolute; top:-11px; left:20px; font-family:'Noto Sans Mono',monospace;
+  font-size:9px; letter-spacing:.24em; color:var(--ink-3); text-transform:uppercase; background:var(--bg); padding:0 8px;
+}
+.appendix-inner { transform:rotate(.45deg); transform-origin:top left; }
+.appendix-title { font-family:'Dancing Script',cursive; font-size:28px; font-weight:700; color:var(--ink); margin-bottom:22px; letter-spacing:-.01em; }
+.appendix-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px 36px; }
+.appendix-label { font-family:'Noto Sans Mono',monospace; font-size:9px; letter-spacing:.24em; text-transform:uppercase; color:var(--ink-3); margin-bottom:6px; padding-bottom:5px; border-bottom:1px dashed var(--rule); }
+.appendix-block p { font-family:'Noto Sans SC',sans-serif; font-size:12px; font-weight:300; color:var(--ink-2); line-height:1.78; }
+.appendix-rule { height:1px; background:rgba(128,120,100,.25); margin:20px 0 12px; }
+.appendix-fine { font-family:'Noto Sans Mono',monospace; font-size:9px; letter-spacing:.18em; color:var(--ink-3); text-transform:uppercase; opacity:.7; }
+.colophon { background:var(--colophon-bg); padding:6vh 5vw 7vh; margin-top:5vh; }
+.colophon-inner { max-width:960px; margin-inline:auto; }
+.colophon-grid { display:grid; grid-template-columns:1fr 1fr 1fr; gap:4vw; margin-bottom:4vh; }
+.colophon h5 { font-family:'Noto Sans Mono',monospace; font-size:9.5px; letter-spacing:.22em; text-transform:uppercase; color:var(--colophon-acc); margin-bottom:10px; }
+.colophon p { font-family:'Noto Sans SC',sans-serif; font-size:12.5px; font-weight:300; color:var(--colophon-fg); line-height:1.78; }
+.colophon-rule { height:1px; background:rgba(128,120,100,.2); margin-bottom:2.5vh; }
+.colophon-fine { font-family:'Noto Sans Mono',monospace; font-size:9.5px; letter-spacing:.18em; color:var(--colophon-fg); opacity:.35; text-transform:uppercase; }
+@media (max-width:640px) {
+  .zine-body.two-col { grid-template-columns:1fr; }
+  .col-narrow { position:static; }
+  .colophon-grid { grid-template-columns:1fr; gap:3vh; }
+  .appendix-grid { grid-template-columns:1fr; }
+  .tracing-appendix { margin:40px 0 0; }
+}
+
+.back-home { margin-left: 18px; font-size: 10px; letter-spacing: .1em; color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
+.back-home:hover { opacity: .7; }
+.back-home-footer { display: inline-block; margin: 0 0 14px; font-family: 'Noto Sans Mono', monospace; font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: var(--colophon-acc); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.back-home-footer:hover { opacity: .7; }
+</style>
+</head>
+<body class="t-c">
+
+<header class="zine-masthead">
+  <span class="masthead-name">知行小酒馆</span>
+  <span class="masthead-issue">VOL.45 · 2026.12.02<a class="back-home" href="../index.html">← 返回首页</a></span>
+</header>
+
+<section class="zine-cover">
+  <div class="cover-meta">
+    <span>PODCAST ZINE</span>
+    <span class="issue-rule"></span>
+    <span class="issue-theme">油印机风</span>
+  </div>
+  <h1 class="cover-title">这个东西<br>我真的好想要</h1>
+  <p class="cover-sub">五位听友带着各自的购物申请来小酒馆。沙发椅、一趟会被拒绝的旅行、一部迟到十年的 iPhone、一条奖励自己的手链、一辆看了十年的车。表面在聊买不买，实际在聊：什么算够，什么时候才算可以对自己好。</p>
+  <div class="cover-image-slot" style="min-height:32vh">
+    <img src="../posters/20261202-zhixing-e258-gushi.png" alt="这个东西
+我真的好想要 封面" style="object-fit:cover">
+  </div>
+  <div class="cover-footer">
+    <span>2026.12.02 · 阿宇 · 木木 · 小白 · Daisy · 俊彦｜主持 雨白</span>
+    <span class="stamp">VOL.45</span>
+  </div>
+</section>
+
+
+
+<section class="pull-quote-section">
+  <div class="tracing-card">
+    <p class="pq-small-text">知行小酒馆 · 也许没有以后</p>
+    <div class="pq-script">我不想再为一个不确定的以后，去将就确定的今天。</div>
+    <span class="pq-cite">—— 金句</span>
+    <p class="pq-below"></p>
+  </div>
+</section>
+
+<section class="zine-body two-col">
+  <aside class="col-narrow">
+    <div class="sidebar-block">
+      <h4 class="sidebar-label">摘要</h4>
+      <p>五位听友带着各自的购物申请来小酒馆。沙发椅、一趟会被拒绝的旅行、一部迟到十年的 iPhone、一条奖励自己的手链、一辆看…</p>
+    </div>
+    <div class="sidebar-block">
+      <h4 class="sidebar-label">嘉宾</h4>
+      <p>阿宇 · 木木 · 小白 · Daisy · 俊彦｜主持 雨白</p>
+    </div>
+    <div class="sidebar-block">
+      <h4 class="sidebar-label">关联</h4>
+      <p>与她 11 月 30 日那句接得上：能控制欲望、把握住欲望与拥有的 gap，就是最大的自由｜与《起朱楼宴宾客》162 期同题：财富等于拥有减欲望，差额就是自由…</p>
+    </div>
+  </aside>
+  <article class="col-wide">
+    
+    
+    <div class="article-eyebrow">Section 01</div>
+    <h2 class="article-title">不将就</h2>
+    <p>「我不想再为一个不确定的以后，去将就确定的今天。」等了好几年，「以后」还没来，将就过着的却已经是好几年的生活。只要今天还住在这里，就值得让自己住得舒服一点。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 02</div>
+    <h2 class="article-title">接受</h2>
+    <p>接受生活中更多事情的发生，不论是否如自己的预期。它既然发生了，要做的就是接受。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 03</div>
+    <h2 class="article-title">阅读</h2>
+    <p>费劲考到 985，就是为了把自己在就业市场上卖个好价格吗。永远有人更优秀，那我的价值是什么。在大学该试着成为自己从没想象过的那种人，刻意挑一些不敢读的书——不为学到什么程度，只为多一个了解世界的窗口。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 04</div>
+    <h2 class="article-title">幸福</h2>
+    <p>罗素：幸福的秘诀是积极地对现有的一切感到满意。比较没有尽头，永远有人在你这条赛道上做得更好，这种比较愚蠢且没有意义。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 05</div>
+    <h2 class="article-title">四个自问</h2>
+    <p>我这么想是因为什么？我为什么会有这种心态？就算想的都发生了会怎样？我到底在担心什么？直面恐惧的第一步是命名它，找到来源，就不会那么被它困扰。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 06</div>
+    <h2 class="article-title">焦虑的反面是具体</h2>
+    <p>面对焦虑时，试着把它看清。看清了，它就不再是一团。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 07</div>
+    <h2 class="article-title">庆祝</h2>
+    <p>「有时候也会遗憾，我好像没有庆祝自己的很多重要时刻。」我们过生日、过春节、过春暖花开的日子，就是为了让寻常的日子显得不同。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 08</div>
+    <h2 class="article-title">挫折的相对大小</h2>
+    <p>没有什么挫折是过不去的，没有什么失去是不能承受的。一件事看得很大，就过不去；看得很小，其实就不会怎么样。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 09</div>
+    <h2 class="article-title">消费要算账</h2>
+    <p>总以为未来会有一个更需要兑换的场景，于是一直压抑当下的需求。先判断是投资还是消费：消费没得聊；投资要算时间、精力、成本能不能收回来。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 010</div>
+    <h2 class="article-title">延迟满足的前提</h2>
+    <p>放弃今天的一些选择，是为了未来有更多选择。但漏了一个前提：也许我们没有以后。人没了和钱没了不知道哪个先来，平衡一点总该是对的。</p>
+    <p class="spacer"></p>
+    <div class="article-eyebrow">Section 011</div>
+    <h2 class="article-title">写下来</h2>
+    <p>通过书写整理心情，答案自己会浮出来。写清楚为什么喜欢、为什么犹豫，最在意的那个点就在里面。不用写得好，也不用给任何人看，给自己讲清楚就行。</p>
+    <p class="spacer"></p>
+    
+    <blockquote>我不想再为一个不确定的以后，去将就确定的今天。</blockquote>
+    <blockquote>焦虑的反面是具体。</blockquote>
+    <blockquote>也许我们没有以后呢？</blockquote>
+    <blockquote>不用写得多好，也不用给任何人看，就给自己讲清楚。</blockquote>
+    <div class="article-eyebrow">Gogo 的思考</div>
+    <h2 class="article-title">共振与提炼</h2>
+    <p>她的读法：「欲望与拥有的 gap」这一层，这期用五个人的具体账重讲了一遍。她留下的是方法，不是结论：算账、命名情绪、写下来。</p>
+    <p class="spacer"></p>
+    <p></p>
+    
+  </article>
+</section>
+
+<div class="tracing-appendix">
+  <div class="appendix-inner">
+    <div class="appendix-title">附言 · Afterword</div>
+    <div class="appendix-grid">
+      <div class="appendix-block">
+        <div class="appendix-label">总结</div>
+        <p>五位听友带着各自的购物申请来小酒馆。沙发椅、一趟会被拒绝的旅行、一部迟到十年的 iPhone、一条奖励自己的手链、一辆看了十年的车。表面在聊买不买，实际在聊：什么算够，什么时候才算可以对自己好。</p>
+      </div>
+      <div class="appendix-block">
+        <div class="appendix-label">关联旧知</div>
+        <p>与她 11 月 30 日那句接得上：能控制欲望、把握住欲望与拥有的 gap，就是最大的自由｜与《起朱楼宴宾客》162 期同题：财富等于拥有减欲望，差额就是自由</p>
+      </div>
+      <div class="appendix-block">
+        <div class="appendix-label">我的思考</div>
+        <p>她的读法：「欲望与拥有的 gap」这一层，这期用五个人的具体账重讲了一遍。她留下的是方法，不是结论：算账、命名情绪、写下来。</p>
+      </div>
+      <div class="appendix-block">
+        <div class="appendix-label">备注</div>
+        <p>素材归档自 Gogo 的播客知识库（podcast-kb），本期由 Venues 排版。</p>
+      </div>
+    </div>
+    <div class="appendix-rule"></div>
+    <div class="appendix-fine">本附页以硫酸纸印刷 · VOL.45 · 2026.12.02</div>
+  </div>
+</div>
+
+<footer class="colophon">
+  <div class="colophon-inner">
+    <div class="colophon-grid">
+      <div>
+        <h5>关于本期</h5>
+        <p>知行小酒馆 · 阿宇 · 木木 · 小白 · Daisy · 俊彦｜主持 雨白</p>
+      </div>
+      <div>
+        <h5>出版信息</h5>
+        <p>2026.12.02 · 由 Venues 制作<br>素材：podcast-kb 归档</p>
+      </div>
+      <div>
+        <h5>设计信息</h5>
+        <p>Noto Serif SC / Dancing Script<br>Zine Skill v2 · 油印机风</p>
+      </div>
+    </div>
+    <div class="colophon-rule"></div>
+    <a class="back-home-footer" href="../index.html">← 返回档案首页</a>
+    <p class="colophon-fine">© 2026 · PODCAST ZINE · VOL.45</p>
+  </div>
+</footer>
+
+</body>
+</html>
